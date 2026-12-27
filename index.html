@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<title>रसोई · Kitchen</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#157347">
+<meta name="apple-mobile-web-app-title" content="रसोई">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23157347%22/%3E%3Cg%20transform%3D%22translate%2814%2014%29%20scale%281.5%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%202v7c0%201.1.9%202%202%202h4a2%202%200%200%200%202-2V2%22/%3E%3Cpath%20d%3D%22M7%202v20%22/%3E%3Cpath%20d%3D%22M21%2015V2a5%205%200%200%200-5%205v6c0%201.1.9%202%202%202h3Zm0%200v7%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root {
+    --bg: #f4f5f3; --surface: #fff; --sunken: #eceee9;
+    --ink: #121714; --ink2: #4a524d; --muted: #7d857f; --line: #e3e6e1;
+    --brand: #157347; --brand-2: #0f5a37; --brand-soft: #e3f2e9;
+    --ok: #15803d; --low: #c2410c; --low-soft: #ffedd5; --out: #dc2626; --out-soft: #fee2e2;
+    --req: #1d4ed8; --req-soft: #dbeafe;
+    --shadow: 0 1px 2px rgba(18, 23, 20, .06), 0 2px 10px rgba(18, 23, 20, .04);
+    --tabh: 64px;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Kohinoor Devanagari", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+  }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  svg { width: 20px; height: 20px; flex: none; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px; }
+
+  /* header */
+  .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 20px 0 8px; }
+  .top h1 { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 800; letter-spacing: -.02em; }
+  .top p { margin: 3px 0 0; color: var(--ink2); font-size: 14px; }
+  .sync { display: flex; align-items: center; gap: 6px; padding-top: 8px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .spin { width: 12px; height: 12px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  main { padding: 4px 0 calc(var(--tabh) + 28px + env(safe-area-inset-bottom)); }
+
+  /* bottom tab bar */
+  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(255, 255, 255, .97); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+  .tabs-in { display: flex; max-width: 560px; margin: 0 auto; }
+  .tab { position: relative; flex: 1; height: var(--tabh); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; background: none; color: var(--muted); font-size: 12px; font-weight: 650; }
+  .tab-ico { width: 60px; height: 30px; border-radius: 999px; display: grid; place-items: center; transition: background .2s; }
+  .tab-ico svg { width: 22px; height: 22px; }
+  .tab[aria-current="page"] { color: var(--brand-2); }
+  .tab[aria-current="page"] .tab-ico { background: var(--brand-soft); }
+  .badge { position: absolute; top: 5px; left: calc(50% + 10px); min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; border: 2px solid #fff; background: var(--out); color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; }
+
+  /* building blocks */
+  .card { background: var(--surface); border-radius: 18px; box-shadow: var(--shadow); padding: 16px; margin-bottom: 12px; }
+  .card-title { margin: 0 0 12px; font-size: 17px; font-weight: 750; }
+  .list { background: var(--surface); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; margin-bottom: 4px; }
+  .row { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 10px 8px 16px; }
+  .row + .row { border-top: 1px solid var(--line); }
+  .row-main { flex: 1; min-width: 0; }
+  .row-title { font-weight: 600; overflow-wrap: anywhere; }
+  .row-sub { font-size: 13px; color: var(--muted); }
+  .group-h { display: flex; align-items: center; gap: 8px; margin: 20px 4px 8px; font-size: 13px; font-weight: 750; color: var(--ink2); }
+  .group-h .n { margin-left: auto; color: var(--muted); font-weight: 600; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .dot.out { background: var(--out); } .dot.low { background: var(--low); } .dot.req { background: var(--req); }
+  .hint { margin: 4px 4px 0; font-size: 13px; color: var(--muted); }
+  .sticky { position: sticky; top: 0; z-index: 5; margin: 0 -16px; padding: 8px 16px 2px; background: var(--bg); }
+
+  .field { display: block; margin-bottom: 12px; }
+  .field > span { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 650; color: var(--ink2); }
+  .field small { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); }
+  .input { width: 100%; height: 50px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; outline: none; transition: border-color .15s, box-shadow .15s; }
+  .input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+  select.input { appearance: none; -webkit-appearance: none; }
+  textarea.input { display: block; height: auto; min-height: 50px; padding: 12px 14px; line-height: 1.45; resize: vertical; }
+
+  .search { position: relative; display: block; margin-bottom: 10px; }
+  .search svg { position: absolute; left: 14px; top: 15px; color: var(--muted); }
+  .search .input { padding-left: 44px; border-color: transparent; box-shadow: var(--shadow); }
+  .search .input:focus { border-color: var(--brand); }
+
+  .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 8px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; font-weight: 650; color: var(--ink2); }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip-n { font-size: 12px; opacity: .7; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 50px; padding: 0 18px; border: 0; border-radius: 14px; font-size: 16px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-primary:active { background: var(--brand-2); }
+  .btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+  .btn-danger { background: var(--out); color: #fff; }
+  .btn-block { width: 100%; }
+  .btn-row { display: flex; gap: 10px; }
+  .btn-row .btn { flex: 1; min-width: 0; }
+  .btn-dashed { width: 100%; height: 54px; margin-bottom: 4px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1.5px dashed #c6ccc5; border-radius: 16px; background: transparent; color: var(--ink2); font-weight: 700; }
+  .icon-btn { flex: none; width: 44px; height: 44px; display: inline-grid; place-items: center; border: 0; border-radius: 12px; background: transparent; color: var(--ink2); }
+  .icon-btn:active { background: var(--sunken); }
+  .icon-btn.confirm { width: auto; padding: 0 12px; background: var(--out); color: #fff; font-size: 14px; font-weight: 700; }
+  .check-btn { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 2px solid var(--line); border-radius: 50%; background: #fff; color: var(--muted); }
+  .check-btn:active { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
+
+  /* week strip */
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 4px 0 14px; }
+  .day { display: flex; flex-direction: column; align-items: center; gap: 1px; min-height: 60px; padding: 8px 0; border: 0; border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); color: var(--muted); }
+  .day small { font-size: 12px; font-weight: 650; }
+  .day b { font-size: 18px; color: var(--ink); }
+  .day.today small { color: var(--brand); }
+  .day[aria-pressed="true"] { background: var(--brand); color: rgba(255, 255, 255, .85); box-shadow: 0 4px 12px rgba(21, 115, 71, .3); }
+  .day[aria-pressed="true"] b, .day[aria-pressed="true"] small { color: #fff; }
+
+  /* rules */
+  .notice { margin-bottom: 12px; border: 1px solid #f1dfb8; border-radius: 16px; background: #fff8eb; color: #5b4520; }
+  .notice summary { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 14px; font-weight: 700; list-style: none; cursor: pointer; }
+  .notice summary::-webkit-details-marker { display: none; }
+  .notice summary .chev { margin-left: auto; transition: transform .2s; }
+  .notice[open] summary .chev { transform: rotate(180deg); }
+  .notice ol { margin: 0; padding: 0 16px 14px 38px; font-size: 15px; }
+  .notice li + li { margin-top: 4px; }
+
+  /* meals */
+  .meal { display: flex; gap: 14px; align-items: flex-start; padding: 16px; margin-bottom: 10px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+  .meal-ico { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; }
+  .meal-ico svg { width: 22px; height: 22px; }
+  .m-breakfast .meal-ico { background: #fef3c7; color: #b45309; }
+  .m-lunch .meal-ico { background: #ffedd5; color: #c2410c; }
+  .m-snack .meal-ico { background: #fce7f3; color: #be185d; }
+  .m-dinner .meal-ico { background: #e0e7ff; color: #4338ca; }
+  .meal-body { flex: 1; min-width: 0; }
+  .meal-label { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .meal-dish { margin: 1px 0 10px; font-size: 18px; line-height: 1.35; font-weight: 750; }
+  .portion { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .portion li { padding: 4px 10px; border-radius: 999px; background: var(--sunken); color: var(--ink2); font-size: 14px; }
+  .meal-en { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+  .meal .icon-btn { margin: -8px -8px 0 0; }
+  .m-prep .meal-ico { background: #ccfbf1; color: #0f766e; }
+  .tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-2); font-size: 12px; font-weight: 700; vertical-align: 1px; white-space: nowrap; }
+  .visit-h { display: flex; align-items: center; gap: 8px; margin: 18px 4px 10px; font-size: 14px; font-weight: 750; color: var(--ink2); }
+  .visit-h svg { width: 18px; height: 18px; color: var(--brand); }
+  .nut { margin-top: 10px; font-size: 13px; font-weight: 650; color: var(--ink2); }
+  .nut .miss { color: var(--low); font-weight: 600; }
+  .ed-nut { margin: -2px 0 14px; padding: 10px 12px; border-radius: 12px; background: var(--brand-soft); }
+  .ed-nut .nut { margin: 0; }
+
+  /* day / week switch */
+  .mode { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: 4px 0 12px; padding: 3px; border-radius: 14px; background: var(--sunken); }
+  .mode button { height: 40px; border: 0; border-radius: 11px; background: transparent; color: var(--ink2); font-size: 14px; font-weight: 700; }
+  .mode button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .1); }
+
+  /* calories and protein for the day */
+  .totals { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .total { padding: 12px 14px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+  .total b { display: block; font-size: 24px; line-height: 1.15; }
+  .total span { display: block; font-size: 13px; font-weight: 650; color: var(--ink2); }
+  .total small { display: block; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .total.good b { color: var(--ok); } .total.warn b { color: var(--low); }
+  .totals-note { margin: 6px 4px 0; }
+
+  /* whole week */
+  .wk-day { margin-bottom: 12px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+  .wk-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; padding: 14px 16px 8px; }
+  .wk-head h2 { margin: 0; font-size: 17px; font-weight: 750; }
+  .wk-date { font-weight: 600; color: var(--muted); }
+  .wk-head small { font-size: 13px; font-weight: 700; color: var(--ink2); }
+  .wk-head small.good { color: var(--ok); } .wk-head small.warn { color: var(--low); }
+  .wk-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 10px 8px 16px; border: 0; border-top: 1px solid var(--line); background: transparent; text-align: left; }
+  .wk-row:active { background: var(--sunken); }
+  .wk-row .lbl { flex: none; width: 96px; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .wk-row .dish { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+  .wk-row svg { width: 18px; height: 18px; color: var(--muted); }
+
+  /* stock control */
+  .seg { flex: none; display: inline-flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--sunken); }
+  .seg button { height: 38px; min-width: 50px; padding: 0 10px; border: 0; border-radius: 9px; background: transparent; color: var(--ink2); font-size: 14px; font-weight: 650; }
+  .seg button.ok[aria-pressed="true"] { background: #fff; color: var(--ok); box-shadow: 0 1px 3px rgba(0, 0, 0, .1); }
+  .seg button.low[aria-pressed="true"] { background: var(--low); color: #fff; }
+  .seg button.out[aria-pressed="true"] { background: var(--out); color: #fff; }
+
+  /* order summary */
+  .hero { margin-bottom: 14px; padding: 18px; border-radius: 20px; background: linear-gradient(145deg, #198352, #0e5634); color: #fff; box-shadow: 0 8px 20px rgba(21, 115, 71, .25); }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .hero-n { font-size: 42px; font-weight: 800; line-height: 1; }
+  .hero-l { margin-top: 4px; font-size: 15px; opacity: .9; }
+  .hero-ico { width: 46px; height: 46px; opacity: .35; }
+  .hero .btn { width: 100%; background: #fff; color: var(--brand-2); }
+  .hero-btns { display: grid; gap: 8px; }
+  .hero-hint { margin: 10px 2px 0; font-size: 13.5px; line-height: 1.45; opacity: .9; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .stat { padding: 12px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+  .stat b { display: block; font-size: 26px; line-height: 1.1; }
+  .stat span { font-size: 13px; color: var(--ink2); }
+  .stat.out b { color: var(--out); } .stat.low b { color: var(--low); } .stat.req b { color: var(--req); }
+  .add-row { display: flex; gap: 10px; align-items: flex-end; }
+  .add-row .field { flex: 1; margin-bottom: 0; }
+
+  .empty { padding: 36px 20px; text-align: center; }
+  .empty-ico { width: 60px; height: 60px; margin: 0 auto 14px; display: grid; place-items: center; border-radius: 50%; background: var(--brand-soft); color: var(--brand); }
+  .empty-ico svg { width: 28px; height: 28px; }
+  .empty h2 { margin: 0 0 4px; font-size: 18px; }
+  .empty p { margin: 0 auto; max-width: 300px; color: var(--ink2); font-size: 14px; }
+  .empty .btn { margin-top: 16px; }
+
+  .sk { height: 96px; margin-bottom: 12px; border-radius: 18px; background: linear-gradient(90deg, #e8ebe7 0%, #f3f5f2 50%, #e8ebe7 100%); background-size: 200% 100%; animation: sh 1.2s ease-in-out infinite; }
+  .sk.short { height: 60px; }
+  @keyframes sh { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+  .toast { position: fixed; left: 50%; bottom: calc(var(--tabh) + 16px + env(safe-area-inset-bottom)); z-index: 30; transform: translateX(-50%); max-width: calc(100% - 32px); padding: 12px 16px; border-radius: 12px; background: #121714; color: #fff; font-size: 14px; font-weight: 600; box-shadow: 0 8px 24px rgba(0, 0, 0, .2); }
+  .toast.err { background: #991b1b; }
+
+  button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+  .top-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; padding-top: 2px; }
+  .lang { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--surface); box-shadow: var(--shadow); }
+  .lang button { height: 32px; min-width: 44px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 750; }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .sync { min-height: 18px; padding-top: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><h1 id="title">&nbsp;</h1><p id="sub">&nbsp;</p></div>
+    <div class="top-side"><div id="lang" class="lang" role="group"></div><div id="sync" class="sync" aria-live="polite"></div></div>
+  </header>
+  <main id="main"><div class="sk short"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></main>
+</div>
+<nav id="nav" class="tabs"></nav>
+<div id="toast"></div>
+
+<script>
+// Inside Apps Script, doGet fills BOOT. The GitHub Pages copy (build_site.py) has BOOT null and API
+// set to the web app URL: the view and key then come from this page's own address.
+var BOOT = null;
+var API = 'https://script.google.com/macros/s/AKfycbw5bTIvnOvA7KVdSM-Fy95sE00u-HSaziKxt8pa4UyadOYsu0cvENaC_VmQ95ItmEiAag/exec';
+if (!BOOT) {
+  var Q = new URLSearchParams(location.search);
+  BOOT = { view: Q.get('v') === 'owner' ? 'owner' : 'cook', key: String(Q.get('k') || '').slice(0, 64) };
+}
+var OWNER = BOOT.view === 'owner';
+
+var ICONS = {
+  menu: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+  box: '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="m7.5 4.27 9 5.15"/>',
+  cart: '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  pencil: '<path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/>',
+  trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+  chat: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  chev: '<path d="m6 9 6 6 6-6"/>',
+  sunrise: '<path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+  cup: '<path d="M10 2v2"/><path d="M14 2v2"/><path d="M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/>',
+  moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  clipboard: '<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
+  chevR: '<path d="m9 18 6-6-6-6"/>'
+};
+
+// ---------- words, in both languages ----------
+
+var STR = {
+  hi: {
+    app: 'रसोई', saving: 'सेव हो रहा…', saved: 'हो गया', fail: 'सेव नहीं हुआ। इंटरनेट देखकर फिर से करें।',
+    loadFail: 'खुल नहीं पाया', retry: 'फिर से खोलें', today: 'आज', dayGroup: 'दिन', langGroup: 'भाषा',
+    tabMenu: 'मेन्यू', tabStock: 'सामान', tabNeed: 'मंगवाना', tabPantry: 'सारा सामान',
+    days: ['सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि', 'रवि'],
+    daysFull: ['सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार', 'रविवार'],
+    meals: { breakfast: 'नाश्ता', lunch: 'दोपहर का खाना', snack: 'शाम का नाश्ता', dinner: 'रात का खाना', prep: 'कल की तैयारी' },
+    menuToday: 'आज का खाना', menuDay: function (d) { return d + ' का खाना'; },
+    visitAm: 'सुबह · नाश्ता और दोपहर का खाना साथ में', visitPm: 'शाम · रात का खाना और कल की तैयारी',
+    tagLunch: 'डिब्बे में रखें', tagSnack: 'तैयार रखकर जाएँ',
+    modeGroup: 'मेन्यू कैसे देखें', modeDay: 'एक दिन', modeWeek: 'पूरा हफ़्ता',
+    weekTitle: 'इस हफ़्ते का खाना', weekSub: 'किसी खाने पर टैप करें, वह दिन खुल जाएगा', weekSubEdit: 'बदलने के लिए किसी भी खाने पर टैप करें',
+    kcal: 'कैलोरी', g: 'ग्राम', protein: 'प्रोटीन',
+    nut: function (n) { return '≈ ' + kc(n.kcal) + ' कैलोरी · ' + Math.round(n.p) + ' ग्राम प्रोटीन'; },
+    kcalTarget: function () { return 'लक्ष्य ' + kc(KCAL_RANGE[0]) + '–' + kc(KCAL_RANGE[1]); },
+    proteinTarget: function () { return 'लक्ष्य ' + PROTEIN_MIN + '+ ग्राम'; },
+    totalsNote: function (o) { return 'पूरे दिन का अंदाज़ा, मात्रा से गिना गया। इसमें ' + o + ' चम्मच तेल भी जुड़ा है।'; },
+    notCounted: 'गिनती में नहीं: ',
+    savedHiCleared: 'सेव हो गया। हिंदी नहीं बदली थी, इसलिए खाली कर दी; रसोइया अभी अंग्रेज़ी देखेगा।',
+    savedEnCleared: 'सेव हो गया। अंग्रेज़ी नहीं बदली थी, इसलिए खाली कर दी।',
+    rules: function (n) { return 'खाना बनाने के नियम (' + n + ')'; },
+    stockTitle: 'सामान', stockSub: function (n) { return n.low + ' कम · ' + n.out + ' खत्म'; }, allStocked: 'सब कुछ है',
+    searchStock: 'सामान खोजें', chipAll: 'सब', chipNeed: 'कम / खत्म', stockHint: 'हर चीज़ के आगे चुनें: है, कम या खत्म।',
+    status: { ok: 'है', low: 'कम', out: 'खत्म' },
+    noMatch: 'कुछ नहीं मिला', noMatchText: function (q) { return '"' + q + '" नाम का सामान लिस्ट में नहीं है।'; },
+    nothingLow: 'कुछ भी कम नहीं है', nothingLowText: 'जो चीज़ कम या खत्म हो, उसे "सब" में से चुनें।',
+    needTitle: 'मंगवाना है', needSub: function (n) { return n + ' चीज़ें'; }, needNone: 'अभी कुछ नहीं',
+    heroLabel: 'चीज़ें मंगवानी हैं', sendWa: 'WhatsApp पर लिस्ट भेजें', sendTo: function (n) { return n + ' को WhatsApp भेजें'; },
+    sendGroup: function (n) { return n ? '‘' + n + '’ ग्रुप में लिस्ट भेजें' : 'WhatsApp ग्रुप में लिस्ट भेजें'; },
+    groupHint: function (n) { return 'WhatsApp खुलने पर ' + (n ? '‘' + n + '’' : 'अपना ग्रुप') + ' चुनें, फिर भेजें दबाएँ।'; },
+    emptyNeed: 'अभी कुछ नहीं मंगवाना', emptyNeedText: 'सामान टैब में जो कम या खत्म हो, वह चुनें। वह यहाँ अपने आप आ जाएगा।',
+    addTitle: 'कुछ और चाहिए?', addItem: 'सामान', addItemPh: 'जैसे: धनिया पत्ती', addQty: 'कितना', addQtyPh: 'जैसे: 2 गड्डी',
+    addBtn: 'जोड़ें', addNeedName: 'सामान का नाम लिखें', added: 'लिस्ट में जुड़ गया',
+    grpOut: 'खत्म हो गया', grpLow: 'कम है', grpReq: 'अलग से मांगा', grpReqOwner: 'रसोइये की मांग',
+    remove: function (x) { return x + ' हटाएँ'; }, removeConfirm: 'पक्का हटाएँ', removeShort: 'हटाएँ?',
+    orderTitle: 'मंगवाना है', orderSub: function (n) { return 'रसोई से ' + n + ' चीज़ें'; }, orderNone: 'सब कुछ है',
+    orderEmpty: 'कुछ नहीं मंगवाना', orderEmptyText: 'जब रसोइया कोई चीज़ कम या खत्म बताएगा, या कुछ मांगेगा, तो वह यहाँ दिखेगा।',
+    statOut: 'खत्म', statLow: 'कम', statReq: 'मांग', share: 'लिस्ट भेजें', allOrdered: 'सब मंगवा लिया', confirmTap: 'पक्का करें',
+    markOne: function (x) { return x + ' मंगवा लिया'; }, marked: 'मंगवा लिया', allMarked: 'सब मंगवा लिया',
+    edit: function (x) { return x + ' बदलें'; }, dishHi: 'खाना (हिंदी)', portHi: 'मात्रा (हिंदी)', dishEn: 'खाना (अंग्रेज़ी)', portEn: 'मात्रा (अंग्रेज़ी)',
+    portHelp: 'हर चीज़ कॉमा से अलग करें और मात्रा लिखें, जैसे: चिकन 150 ग्राम, 2 फुल्का, 1 कटोरी दाल। कैलोरी इसी से गिनी जाती है।', cancel: 'रद्द करें', save: 'सेव करें',
+    pantryTitle: 'सारा सामान', pantrySub: function (n) { return n + ' चीज़ें'; }, searchPantry: 'सामान खोजें',
+    addOpen: 'नया सामान जोड़ें', newTitle: 'नया सामान', newHi: 'हिंदी नाम (रसोइया यह देखेगा)', newEn: 'अंग्रेज़ी नाम',
+    newHiPh: 'जैसे: सोया चंक्स', newEnPh: 'जैसे: Soya chunks', newCat: 'किस तरह का', newAdd: 'जोड़ें',
+    newNeedName: 'हिंदी नाम लिखें', removed: 'हटा दिया', noMatchPantry: function (q) { return '"' + q + '" से कुछ नहीं मिला।'; },
+    waHead: 'रसोई का सामान मंगवाना है:', waOut: 'खत्म:', waLow: 'कम है:', waReq: 'और चाहिए:',
+    badKey: 'इस लिंक की चाबी गलत है', badKeyText: 'Kitchen शीट के Config टैब से owner_key कॉपी करें, फिर ऐप के लिंक में ?v=owner&k= के बाद वह चाबी लगाकर खोलें।'
+  },
+  en: {
+    app: 'Kitchen', saving: 'Saving…', saved: 'Saved', fail: 'Couldn’t save. Check the connection and try again.',
+    loadFail: 'Couldn’t load the kitchen', retry: 'Try again', today: 'Today', dayGroup: 'Day', langGroup: 'Language',
+    tabMenu: 'Menu', tabStock: 'Stock', tabNeed: 'To order', tabPantry: 'Pantry',
+    days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    daysFull: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    meals: { breakfast: 'Breakfast', lunch: 'Lunch', snack: 'Evening snack', dinner: 'Dinner', prep: 'Prep for tomorrow' },
+    menuToday: 'Today’s menu', menuDay: function (d) { return d + '’s menu'; },
+    visitAm: 'Morning visit · breakfast and lunch together', visitPm: 'Evening visit · dinner and prep for tomorrow',
+    tagLunch: 'Pack for lunch', tagSnack: 'Leave ready',
+    modeGroup: 'Menu view', modeDay: 'Day', modeWeek: 'Whole week',
+    weekTitle: 'This week’s menu', weekSub: 'Tap a meal to open that day', weekSubEdit: 'Tap any meal to change it',
+    kcal: 'kcal', g: 'g', protein: 'protein',
+    nut: function (n) { return '≈ ' + kc(n.kcal) + ' kcal · ' + Math.round(n.p) + ' g protein'; },
+    kcalTarget: function () { return 'Target ' + kc(KCAL_RANGE[0]) + '–' + kc(KCAL_RANGE[1]); },
+    proteinTarget: function () { return 'Target ' + PROTEIN_MIN + ' g+'; },
+    totalsNote: function (o) { return 'Rough estimate for the whole day, worked out from the portions. Includes ' + o + ' tsp of cooking oil.'; },
+    notCounted: 'Not counted: ',
+    savedHiCleared: 'Saved. The Hindi wasn’t changed, so it was cleared and the cook sees the English for now.',
+    savedEnCleared: 'Saved. The English wasn’t changed, so it was cleared.',
+    rules: function (n) { return 'Cooking rules (' + n + ')'; },
+    stockTitle: 'Stock', stockSub: function (n) { return n.low + ' low · ' + n.out + ' finished'; }, allStocked: 'Everything is in stock',
+    searchStock: 'Search items', chipAll: 'All', chipNeed: 'Low / finished', stockHint: 'For each item, tap Have, Low or Out.',
+    status: { ok: 'Have', low: 'Low', out: 'Out' },
+    noMatch: 'No matches', noMatchText: function (q) { return 'Nothing on the list is called "' + q + '".'; },
+    nothingLow: 'Nothing is running low', nothingLowText: 'Mark items as low or finished from the All list.',
+    needTitle: 'To order', needSub: function (n) { return n + (n > 1 ? ' items' : ' item'); }, needNone: 'Nothing yet',
+    heroLabel: 'items to order', sendWa: 'Send list on WhatsApp', sendTo: function (n) { return 'Send to ' + n + ' on WhatsApp'; },
+    sendGroup: function (n) { return n ? 'Send list to ‘' + n + '’' : 'Send list to the WhatsApp group'; },
+    groupHint: function (n) { return 'When WhatsApp opens, pick ' + (n ? '‘' + n + '’' : 'your group') + ', then tap send.'; },
+    emptyNeed: 'Nothing to order', emptyNeedText: 'Mark items low or finished in Stock and they show up here.',
+    addTitle: 'Need something else?', addItem: 'Item', addItemPh: 'e.g. Coriander', addQty: 'How much', addQtyPh: 'e.g. 2 bunches',
+    addBtn: 'Add', addNeedName: 'Type the item name', added: 'Added to the list',
+    grpOut: 'Finished', grpLow: 'Running low', grpReq: 'Extra requests', grpReqOwner: 'Cook’s requests',
+    remove: function (x) { return 'Remove ' + x; }, removeConfirm: 'Confirm remove', removeShort: 'Remove?',
+    orderTitle: 'To order', orderSub: function (n) { return n + (n > 1 ? ' items' : ' item') + ' from the kitchen'; }, orderNone: 'Everything is in stock',
+    orderEmpty: 'Nothing to order', orderEmptyText: 'When the cook marks something low or finished, or asks for something, it shows up here.',
+    statOut: 'Finished', statLow: 'Running low', statReq: 'Requests', share: 'Share list', allOrdered: 'All ordered', confirmTap: 'Tap to confirm',
+    markOne: function (x) { return 'Mark ' + x + ' as ordered'; }, marked: 'Marked as ordered', allMarked: 'All marked as ordered',
+    edit: function (x) { return 'Edit ' + x; }, dishHi: 'Dish in Hindi', portHi: 'Portions in Hindi', dishEn: 'Dish in English', portEn: 'Portions in English',
+    portHelp: 'Separate items with commas and give amounts, e.g. Chicken 150 g, 2 phulka, 1 bowl dal. Calories are worked out from this.', cancel: 'Cancel', save: 'Save',
+    pantryTitle: 'Pantry', pantrySub: function (n) { return n + ' items the cook tracks'; }, searchPantry: 'Search items',
+    addOpen: 'Add an item', newTitle: 'Add an item', newHi: 'Name in Hindi (the cook sees this)', newEn: 'Name in English',
+    newHiPh: 'e.g. सोया चंक्स', newEnPh: 'e.g. Soya chunks', newCat: 'Category', newAdd: 'Add item',
+    newNeedName: 'Enter the Hindi name', removed: 'Removed', noMatchPantry: function (q) { return 'Nothing in the pantry matches "' + q + '".'; },
+    waHead: 'Kitchen order list:', waOut: 'Finished:', waLow: 'Running low:', waReq: 'Also needed:',
+    badKey: 'This link’s key is wrong', badKeyText: 'Open the Config tab in the Kitchen sheet, copy owner_key, and open the app link with ?v=owner&k= followed by that key.'
+  }
+};
+
+// Category names live in Hindi in the sheet; these are their English labels.
+var CAT_EN = { 'प्रोटीन': 'Protein', 'दाल और अनाज': 'Dals & grains', 'सब्ज़ी': 'Vegetables', 'फल': 'Fruit', 'तेल और मसाले': 'Oils & spices', 'अन्य': 'Other' };
+
+// The cook comes twice: the morning visit cooks breakfast and lunch and leaves the snack ready,
+// the evening visit cooks dinner and does the prep for the next morning.
+var VISITS = [['visitAm', 'sunrise', ['breakfast', 'lunch', 'snack']], ['visitPm', 'moon', ['dinner', 'prep']]];
+var MEAL_ORDER = ['breakfast', 'lunch', 'snack', 'dinner', 'prep'];
+var EATEN = ['breakfast', 'lunch', 'snack', 'dinner'];          // prep is work, not food
+var MEAL_ICON = { breakfast: 'sunrise', lunch: 'sun', snack: 'cup', dinner: 'moon', prep: 'clipboard' };
+var MEAL_TAG = { lunch: 'tagLunch', snack: 'tagSnack' };
+var KCAL_RANGE = [1800, 2100], PROTEIN_MIN = 110, OIL_KCAL = 45;  // fat-loss targets; 45 kcal per tsp of oil
+
+var LANG_KEY = 'kitchen_lang_' + (OWNER ? 'owner' : 'cook');
+var L = (function () { try { var v = localStorage.getItem(LANG_KEY); if (v === 'hi' || v === 'en') return v; } catch (e) {} return OWNER ? 'en' : 'hi'; })();
+
+function tr(key, arg) { var v = STR[L][key]; return typeof v === 'function' ? v(arg) : v; }
+function nm(i) { return L === 'en' ? (i.en || i.hi) : i.hi; }            // item name in the chosen language
+function alt(i) { return L === 'en' ? (i.en ? i.hi : '') : (i.en || ''); } // the same name in the other language
+function cat(c) { return L === 'en' ? (CAT_EN[c] || c) : c; }
+
+var TABS = OWNER ? [['order', 'tabNeed', 'cart'], ['menu', 'tabMenu', 'menu'], ['items', 'tabPantry', 'box']]
+                 : [['menu', 'tabMenu', 'menu'], ['inv', 'tabStock', 'box'], ['req', 'tabNeed', 'cart']];
+
+var S = null;
+var tab = TABS[0][0];
+var day = weekday(new Date());
+var pending = 0;
+var ui = { invFilter: 'all', invQuery: '', itemQuery: '', rulesOpen: false, addOpen: false, removing: null, confirmAll: false, menuMode: 'day' };
+var draft = { item: '', qty: '' };
+var edit = null;
+var newItem = { hi: '', en: '', cat: '' };
+
+// ---------- helpers ----------
+
+function $(id) { return document.getElementById(id); }
+
+function h(tag, attrs, kids) {
+  var el = document.createElement(tag);
+  for (var k in (attrs || {})) {
+    var v = attrs[k];
+    if (k === 'on') { for (var ev in v) el.addEventListener(ev, v[ev]); }
+    else if (k === 'text') el.textContent = v;
+    else if (k === 'value') el.value = v;
+    else if (v !== false && v != null) el.setAttribute(k, v);
+  }
+  (kids || []).forEach(function (c) { if (c) el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+  return el;
+}
+
+function icon(name, cls) {
+  var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('viewBox', '0 0 24 24');
+  s.setAttribute('fill', 'none');
+  s.setAttribute('stroke', 'currentColor');
+  s.setAttribute('stroke-width', '2');
+  s.setAttribute('stroke-linecap', 'round');
+  s.setAttribute('stroke-linejoin', 'round');
+  s.setAttribute('aria-hidden', 'true');
+  if (cls) s.setAttribute('class', cls);
+  s.innerHTML = ICONS[name];          // fixed icon markup above, never data
+  return s;
+}
+
+function weekday(d) { var w = d.getDay(); return w === 0 ? 7 : w; }
+
+// Today plus the next six days, so the cook can always look ahead.
+function strip() {
+  var base = new Date(), out = [];
+  base.setHours(12, 0, 0, 0);
+  for (var i = 0; i < 7; i++) {
+    var d = new Date(base);
+    d.setDate(base.getDate() + i);
+    out.push({ date: d, wd: weekday(d), today: i === 0 });
+  }
+  return out;
+}
+
+function fmtDate(d) { return d.toLocaleDateString(L === 'en' ? 'en-IN' : 'hi-IN', { day: 'numeric', month: 'long' }); }
+
+function buzz() { try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {} }
+
+function setHead(title, sub) {
+  $('title').textContent = title;
+  $('sub').textContent = sub || ' ';
+}
+
+function renderLang() {
+  document.documentElement.lang = L;
+  $('lang').setAttribute('aria-label', tr('langGroup'));
+  $('lang').replaceChildren.apply($('lang'), [['hi', 'हिं', 'हिंदी'], ['en', 'EN', 'English']].map(function (o) {
+    return h('button', {
+      type: 'button', 'aria-pressed': L === o[0] ? 'true' : 'false', 'aria-label': o[2], text: o[1],
+      on: { click: function () {
+        if (L === o[0]) return;
+        L = o[0];
+        try { localStorage.setItem(LANG_KEY, L); } catch (e) {}
+        renderLang(); setPending(0);
+        if (S) render(); else setHead(tr('app'), '');
+      } }
+    });
+  }));
+}
+
+function setPending(d) {
+  pending = Math.max(0, pending + d);
+  var el = $('sync');
+  el.replaceChildren();
+  if (pending) { el.appendChild(h('span', { class: 'spin' })); el.appendChild(document.createTextNode(tr('saving'))); }
+}
+
+var toastTimer;
+function toast(msg, err) {
+  $('toast').replaceChildren(h('div', { class: 'toast' + (err ? ' err' : ''), role: 'status', text: msg }));
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { $('toast').replaceChildren(); }, 2400);
+}
+
+// ---------- server calls ----------
+
+// One call to Code.gs: google.script.run inside Apps Script, a POST to doPost from the GitHub Pages copy.
+// The handlers run outside the fetch promise, so an error in one is not taken for a failed call.
+function server(fn, args, ok, fail) {
+  if (!API) {
+    var runner = google.script.run.withSuccessHandler(ok).withFailureHandler(fail);
+    runner[fn].apply(runner, args);
+    return;
+  }
+  fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) })
+    .then(function (res) { return res.json(); })
+    .then(function (out) { return out; }, function () { return null; })
+    .then(function (out) { setTimeout(function () { if (out && out.ok) ok(out.data); else fail(); }, 0); });
+}
+
+function call(fn, args, done, undo) {
+  setPending(1);
+  server(fn, args.concat([BOOT.key]),
+    function (st) { setPending(-1); S = st; if (done) done(); render(); },
+    function () { setPending(-1); if (undo) undo(); render(); toast(tr('fail'), true); refresh(true); });
+}
+
+function refresh(force) {
+  server('getState', [BOOT.key],
+    function (st) {
+      var typing = /^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement || {}).tagName || '');
+      S = st;
+      if (force || !typing) render();
+    },
+    function () {
+      if (S) return;
+      setHead(tr('app'), '');
+      $('main').replaceChildren(emptyState('alert', tr('loadFail'), '', h('button', { type: 'button', class: 'btn btn-primary', text: tr('retry'), on: { click: function () { refresh(true); } } })));
+    });
+}
+
+// ---------- shared pieces ----------
+
+function needs() {
+  return {
+    out: S.inv.filter(function (i) { return i.status === 'out'; }),
+    low: S.inv.filter(function (i) { return i.status === 'low'; }),
+    req: S.req
+  };
+}
+function needCount() { var n = needs(); return n.out.length + n.low.length + n.req.length; }
+
+// Contacts from the Config tab. With a WhatsApp group set, or no contacts, one button with no number:
+// WhatsApp opens its chat picker with the list typed, and the cook picks the group.
+function contactsOrPicker() {
+  if (S.group) return [{ name: '', phone: '', group: true }];
+  return S.contacts && S.contacts.length ? S.contacts : [{ name: '', phone: '' }];
+}
+
+// A contact name can be written "हिंदी / English" in Config; show the half for the current language.
+function contactName(n) { var p = String(n).split(/\s*\/\s*/); return L === 'en' ? (p[1] || p[0]) : p[0]; }
+
+function waLink(phone) {
+  var n = needs(), lines = [tr('waHead')];
+  var names = function (a) { return a.map(nm).join(', '); };
+  if (n.out.length) lines.push(tr('waOut') + ' ' + names(n.out));
+  if (n.low.length) lines.push(tr('waLow') + ' ' + names(n.low));
+  if (n.req.length) lines.push(tr('waReq') + ' ' + n.req.map(function (r) { return r.item + (r.qty ? ' (' + r.qty + ')' : ''); }).join(', '));
+  return 'https://wa.me/' + (phone || '') + '?text=' + encodeURIComponent(lines.join('\n'));
+}
+
+function byCategory(items) {
+  var cats = [], map = {};
+  items.forEach(function (i) { if (!map[i.cat]) { map[i.cat] = []; cats.push(i.cat); } map[i.cat].push(i); });
+  return cats.map(function (c) { return [c, map[c]]; });
+}
+
+function emptyState(ico, title, text, action) {
+  return h('div', { class: 'empty' }, [
+    h('div', { class: 'empty-ico' }, [icon(ico)]),
+    h('h2', { text: title }),
+    text ? h('p', { text: text }) : null,
+    action || null
+  ]);
+}
+
+function groupHead(text, n, dot) {
+  return h('div', { class: 'group-h' }, [dot ? h('span', { class: 'dot ' + dot }) : null, h('span', { text: text }), h('span', { class: 'n', text: String(n) })]);
+}
+
+function list(rows) { return h('div', { class: 'list' }, rows); }
+
+function row(title, sub, right) {
+  return h('div', { class: 'row' }, [
+    h('div', { class: 'row-main' }, [h('div', { class: 'row-title', text: title }), sub ? h('div', { class: 'row-sub', text: sub }) : null]),
+    right
+  ]);
+}
+
+function field(label, obj, key, opts) {
+  opts = opts || {};
+  return h('label', { class: 'field' }, [
+    h('span', { text: label }),
+    h(opts.multiline ? 'textarea' : 'input', {
+      id: opts.id, class: 'input', type: opts.multiline ? false : 'text', rows: opts.multiline ? '3' : false,
+      value: obj[key] || '', placeholder: opts.placeholder || '',
+      autocomplete: 'off', enterkeyhint: opts.submit ? 'done' : false,
+      on: {
+        input: function (e) { obj[key] = e.target.value; if (opts.onInput) opts.onInput(); },
+        keydown: function (e) { if (e.key === 'Enter' && opts.submit) { e.preventDefault(); opts.submit(); } }
+      }
+    }),
+    opts.help ? h('small', { text: opts.help }) : null
+  ]);
+}
+
+function searchBox(placeholder, value, onInput) {
+  return h('label', { class: 'search' }, [
+    icon('search'),
+    h('input', { class: 'input', type: 'search', value: value, placeholder: placeholder, 'aria-label': placeholder, autocomplete: 'off', on: { input: function (e) { onInput(e.target.value); } } })
+  ]);
+}
+
+function chipRow(chips, active, onPick) {
+  return h('div', { class: 'chips', role: 'group' }, chips.map(function (c) {
+    return h('button', { type: 'button', class: 'chip', 'aria-pressed': active === c[0] ? 'true' : 'false', on: { click: function () { onPick(c[0]); } } },
+      [c[1], c[2] != null ? h('span', { class: 'chip-n', text: String(c[2]) }) : null]);
+  }));
+}
+
+// Two taps to delete: the first turns the button into a red confirm.
+function removeBtn(id, name, onConfirm, iconName) {
+  var armed = ui.removing === id;
+  return h('button', {
+    type: 'button', class: 'icon-btn rm' + (armed ? ' confirm' : ''), 'aria-label': armed ? tr('removeConfirm') : tr('remove', name),
+    on: { click: function () {
+      if (!armed) { ui.removing = id; render(); return; }
+      ui.removing = null; buzz(); onConfirm();
+    } }
+  }, [armed ? tr('removeShort') : icon(iconName || 'trash')]);
+}
+
+// ---------- render ----------
+
+function render() {
+  if (!S) return;
+  var main = $('main');
+  if (OWNER && !S.owner) {
+    setHead(tr('app'), '');
+    $('nav').replaceChildren();
+    main.replaceChildren(emptyState('alert', tr('badKey'), tr('badKeyText')));
+    return;
+  }
+  var views = OWNER ? { order: vOrder, menu: vMenu, items: vItems } : { menu: vMenu, inv: vInv, req: vReq };
+  main.replaceChildren.apply(main, views[tab]());
+  renderNav();
+}
+
+function renderNav() {
+  var count = needCount();
+  $('nav').replaceChildren(h('div', { class: 'tabs-in' }, TABS.map(function (t) {
+    var badge = (t[0] === 'order' || t[0] === 'req') && count ? h('span', { class: 'badge', text: String(count) }) : null;
+    return h('button', {
+      type: 'button', class: 'tab', 'data-tab': t[0], 'aria-current': tab === t[0] ? 'page' : false,
+      on: { click: function () {
+        if (tab === t[0]) { window.scrollTo(0, 0); return; }
+        tab = t[0]; edit = null; ui.removing = null; ui.confirmAll = false;
+        render(); window.scrollTo(0, 0);
+      } }
+    }, [h('span', { class: 'tab-ico' }, [icon(t[2])]), h('span', { text: tr(t[1]) }), badge]);
+  })));
+}
+
+// ---------- nutrition: a rough estimate read from the portion text ----------
+
+// per 'n': kcal and protein for one piece, bowl, plate or glass.  per 'g': for 100 g (or ml).
+// def: amount when the text gives none.  unit: grams in one bowl, glass or piece (to convert units).
+// Longer names come first, so "roasted chana" is found before "chana" and "buttermilk" before "milk".
+var FOODS = [
+  { n: ['roasted chana', 'भुना चना', 'भुने चने'], per: 'n', kcal: 110, p: 6, unit: 30 },
+  { n: ['chana chaat', 'चना चाट', 'chaat', 'चाट', 'sprouts', 'अंकुरित'], per: 'n', kcal: 145, p: 8 },
+  { n: ['paneer paratha', 'पनीर पराठा', 'पनीर पराठे'], per: 'n', kcal: 200, p: 10 },
+  { n: ['paratha', 'पराठा', 'पराठे'], per: 'n', kcal: 180, p: 4 },
+  { n: ['biryani', 'बिरयानी', 'pulao', 'पुलाव'], per: 'n', kcal: 200, p: 4.5 },
+  { n: ['khichdi', 'खिचड़ी'], per: 'n', kcal: 220, p: 8 },
+  { n: ['poha', 'पोहा'], per: 'n', kcal: 230, p: 6 },
+  { n: ['upma', 'उपमा', 'dalia', 'दलिया'], per: 'n', kcal: 200, p: 6 },
+  { n: ['oats', 'ओट्स'], per: 'g', kcal: 380, p: 13, def: 40, unit: 40 },
+  { n: ['moong dal chilla', 'moong chilla', 'मूंग दाल चीला', 'मूंग चीला'], per: 'n', kcal: 85, p: 6 },
+  { n: ['besan chilla', 'बेसन चीला', 'बेसन चीले'], per: 'n', kcal: 95, p: 5.5 },
+  { n: ['chilla', 'चीला', 'चीले'], per: 'n', kcal: 90, p: 5.5 },
+  { n: ['egg', 'omelette', 'अंड', 'ऑमलेट'], per: 'n', kcal: 70, p: 6, def: 2 },
+  { n: ['chicken', 'चिकन'], per: 'g', kcal: 120, p: 23, def: 150, unit: 150 },
+  { n: ['fish', 'मछली'], per: 'g', kcal: 100, p: 19, def: 150, unit: 150 },
+  { n: ['paneer', 'पनीर'], per: 'g', kcal: 265, p: 18, def: 100, unit: 100 },
+  { n: ['soya', 'सोया'], per: 'g', kcal: 345, p: 52, def: 30, unit: 30 },
+  { n: ['raita', 'रायता'], per: 'n', kcal: 90, p: 5 },
+  { n: ['buttermilk', 'chaas', 'chhachh', 'छाछ'], per: 'n', kcal: 40, p: 3 },
+  { n: ['curd', 'yogurt', 'yoghurt', 'dahi', 'दही'], per: 'g', kcal: 60, p: 3.5, def: 200, unit: 150 },
+  { n: ['milk', 'दूध'], per: 'g', kcal: 60, p: 3.2, def: 250, unit: 250 },
+  { n: ['phulka', 'roti', 'chapati', 'फुल्का', 'फुल्के', 'रोटी', 'रोटियाँ'], per: 'n', kcal: 85, p: 3 },
+  { n: ['bread', 'ब्रेड'], per: 'n', kcal: 70, p: 3 },
+  { n: ['rajma', 'राजमा', 'chole', 'छोले', 'chana', 'चना', 'चने'], per: 'n', kcal: 135, p: 8 },
+  { n: ['dal', 'दाल'], per: 'n', kcal: 110, p: 7 },
+  { n: ['rice', 'चावल'], per: 'n', kcal: 190, p: 4, unit: 150 },
+  { n: ['soup', 'सूप'], per: 'n', kcal: 50, p: 2 },
+  { n: ['sabzi', 'sabji', 'vegetable', 'सब्ज़ी', 'सब्जी'], per: 'n', kcal: 50, p: 2 },
+  { n: ['salad', 'सलाद'], per: 'n', kcal: 30, p: 1 },
+  { n: ['banana', 'केला', 'केले'], per: 'n', kcal: 105, p: 1 },
+  { n: ['fruit', 'apple', 'orange', 'papaya', 'guava', 'फल', 'सेब', 'संतरा', 'पपीता', 'अमरूद'], per: 'n', kcal: 80, p: 1 },
+  { n: ['peanut', 'मूंगफली'], per: 'g', kcal: 570, p: 26, def: 20, unit: 30 },
+  { n: ['chutney', 'चटनी'], per: 'n', kcal: 20, p: 0.5 },
+  { n: ['ghee', 'oil', 'घी', 'तेल'], per: 'n', kcal: 45, p: 0, unit: 5 }
+];
+var FRAC = { '½': 0.5, '¼': 0.25, '¾': 0.75 };
+var WORD_NUM = normKeys({ half: 0.5, one: 1, two: 2, three: 3, four: 4, 'आधा': 0.5, 'आधी': 0.5, 'पौना': 0.75, 'पौनी': 0.75,
+  'सवा': 1.25, 'डेढ़': 1.5, 'ढाई': 2.5, 'एक': 1, 'दो': 2, 'तीन': 3, 'चार': 4 });
+var UNITS = normKeys({ g: 'g', gm: 'g', gms: 'g', gram: 'g', grams: 'g', 'ग्राम': 'g', kg: 'kg', 'किलो': 'kg', ml: 'ml', 'मिली': 'ml',
+  l: 'l', litre: 'l', liter: 'l', 'लीटर': 'l', bowl: 'bowl', bowls: 'bowl', katori: 'bowl', 'कटोरी': 'bowl', cup: 'bowl', cups: 'bowl',
+  'कप': 'bowl', glass: 'bowl', glasses: 'bowl', 'गिलास': 'bowl', plate: 'plate', plates: 'plate', 'प्लेट': 'plate',
+  handful: 'handful', handfuls: 'handful', 'मुट्ठी': 'handful', slice: 'pc', slices: 'pc', piece: 'pc', pieces: 'pc', pc: 'pc', pcs: 'pc',
+  tsp: 'tsp', teaspoon: 'tsp', teaspoons: 'tsp', 'चम्मच': 'tsp' });
+FOODS.forEach(function (f) { f.n = f.n.map(norm); });
+
+// Lower case, and one spelling for Hindi letters with a dot (ज़ can be typed two ways).
+function norm(s) { s = String(s == null ? '' : s).toLowerCase(); return s.normalize ? s.normalize('NFC') : s; }
+function normKeys(o) { var r = {}; for (var k in o) r[norm(k)] = o[k]; return r; }
+
+// The first number in the text ("1½", "डेढ़", "150g", "2-egg") and the unit right after it.
+function qtyOf(text) {
+  var toks = text.split(/[\s\-–]+/);
+  for (var i = 0; i < toks.length; i++) {
+    var t = toks[i], n = null, rest = '';
+    var m = t.match(/^(\d+(?:\.\d+)?)?([½¼¾])?(.*)$/);
+    if (m[1] || m[2]) { n = (m[1] ? parseFloat(m[1]) : 0) + (m[2] ? FRAC[m[2]] : 0); rest = m[3]; }
+    else if (WORD_NUM[t] != null) n = WORD_NUM[t];
+    if (n == null) continue;
+    return { n: n, u: UNITS[rest] || UNITS[toks[i + 1] || ''] || null };
+  }
+  return null;
+}
+
+// How many of the food's basis units (100 g, or one piece/bowl) the text describes.
+function amountOf(f, q) {
+  var n = q ? q.n : null, u = q ? q.u : null;
+  if (f.per === 'g') {
+    var g = n == null ? f.def
+      : u === 'g' || u === 'ml' ? n
+      : u === 'kg' || u === 'l' ? n * 1000
+      : u === 'handful' ? n * 30
+      : u === 'tsp' ? n * 5
+      : u ? n * (f.unit || 100)
+      : n >= 20 ? n : n * (f.unit || 100);     // a bare "200" is grams; a bare "2" is bowls or pieces
+    return g / 100;
+  }
+  if (n == null) return f.def || 1;
+  if (u === 'g' || u === 'ml') return n / (f.unit || 150);
+  if (u === 'kg' || u === 'l') return n * 1000 / (f.unit || 150);
+  return n;
+}
+
+// "Chicken 150 g, 2 phulka (no ghee), 1 bowl dal" -> { kcal, p, miss: parts it couldn't read }.
+function nutri(text) {
+  var out = { kcal: 0, p: 0, miss: [] };
+  String(text || '').replace(/\([^)]*\)/g, ' ').split(/[,;+\n]|\sand\s|\sऔर\s/i).forEach(function (raw) {
+    var part = norm(raw).trim();
+    if (!part) return;
+    var f = FOODS.filter(function (x) { return x.n.some(function (a) { return part.indexOf(a) >= 0; }); })[0];
+    if (!f) { out.miss.push(raw.trim()); return; }
+    var k = amountOf(f, qtyOf(part));
+    out.kcal += f.kcal * k;
+    out.p += f.p * k;
+  });
+  return out;
+}
+
+// English portions when written, else the Hindi ones.
+function mealNut(r) { return nutri(String(r.portionEn || '').trim() ? r.portionEn : r.portion); }
+
+function oilTsp() { return S && S.oilTsp != null ? Number(S.oilTsp) : 5; }
+
+// Whole day: the four meals plus the day's cooking oil. ed (the open editor) stands in for its meal.
+function dayNut(d, ed) {
+  var t = { kcal: oilTsp() * OIL_KCAL, p: 0, miss: [] };
+  EATEN.forEach(function (meal) {
+    var n = mealNut(ed && ed.meal === meal ? ed : menuRow(d, meal));
+    t.kcal += n.kcal; t.p += n.p; t.miss = t.miss.concat(n.miss);
+  });
+  return t;
+}
+
+function kc(k) { return (Math.round(k / 10) * 10).toLocaleString('en-IN'); }
+function kcalOk(n) { return n.kcal >= KCAL_RANGE[0] && n.kcal <= KCAL_RANGE[1]; }
+function proteinOk(n) { return n.p >= PROTEIN_MIN; }
+
+function nutLine(n) {
+  return h('div', { class: 'nut' }, [tr('nut', n), n.miss.length ? h('span', { class: 'miss', text: ' · ' + tr('notCounted') + n.miss.join(', ') }) : null]);
+}
+
+function totals(n) {
+  return [
+    h('div', { class: 'totals' }, [
+      h('div', { class: 'total ' + (kcalOk(n) ? 'good' : 'warn') }, [h('b', { text: kc(n.kcal) }), h('span', { text: tr('kcal') }), h('small', { text: tr('kcalTarget') })]),
+      h('div', { class: 'total ' + (proteinOk(n) ? 'good' : 'warn') }, [h('b', { text: Math.round(n.p) + ' ' + tr('g') }), h('span', { text: tr('protein') }), h('small', { text: tr('proteinTarget') })])
+    ]),
+    h('p', { class: 'hint totals-note', text: tr('totalsNote', oilTsp()) })
+  ];
+}
+
+// ---------- menu (both views) ----------
+
+function menuRow(d, meal) {
+  return S.menu.filter(function (x) { return x.day === d && x.meal === meal; })[0] || { hi: '', portion: '', en: '', portionEn: '' };
+}
+function dishText(r) { return L === 'en' ? (r.en || r.hi) : (r.hi || r.en); }
+function portionText(r) { return L === 'en' ? (r.portionEn || r.portion) : (r.portion || r.portionEn); }
+
+function vMenu() {
+  var sw = h('div', { class: 'mode', role: 'group', 'aria-label': tr('modeGroup') }, [['day', tr('modeDay')], ['week', tr('modeWeek')]].map(function (m) {
+    return h('button', {
+      type: 'button', 'data-mode': m[0], 'aria-pressed': ui.menuMode === m[0] ? 'true' : 'false', text: m[1],
+      on: { click: function () { if (ui.menuMode === m[0]) return; ui.menuMode = m[0]; edit = null; render(); window.scrollTo(0, 0); } }
+    });
+  }));
+  return [sw].concat(ui.menuMode === 'week' ? vWeek() : vDay());
+}
+
+function vDay() {
+  var days = strip();
+  var sel = days.filter(function (x) { return x.wd === day; })[0];
+  setHead(sel.today ? tr('menuToday') : tr('menuDay', tr('daysFull')[day - 1]), fmtDate(sel.date));
+
+  var out = [h('div', { class: 'week', role: 'group', 'aria-label': tr('dayGroup') }, days.map(function (x) {
+    return h('button', {
+      type: 'button', class: 'day' + (x.today ? ' today' : ''), 'aria-pressed': x.wd === day ? 'true' : 'false',
+      'aria-label': tr('daysFull')[x.wd - 1] + ' ' + x.date.getDate(),
+      on: { click: function () { day = x.wd; edit = null; render(); } }
+    }, [h('small', { text: x.today ? tr('today') : tr('days')[x.wd - 1] }), h('b', { text: String(x.date.getDate()) })]);
+  }))];
+
+  var rules = L === 'en' && S.rulesEn && S.rulesEn.length ? S.rulesEn : S.rules;
+  if (!OWNER && rules.length) {
+    var d = h('details', { class: 'notice', open: ui.rulesOpen ? '' : false }, [
+      h('summary', {}, [icon('info'), h('span', { text: tr('rules', rules.length) }), icon('chev', 'chev')]),
+      h('ol', {}, rules.map(function (r) { return h('li', { text: r }); }))
+    ]);
+    d.addEventListener('toggle', function () { ui.rulesOpen = d.open; });
+    out.push(d);
+  }
+
+  var editing = OWNER && edit && edit.day === day ? edit : null;
+  if (OWNER) out.push(h('div', { id: 'totals' }, totals(dayNut(day, editing))));
+
+  VISITS.forEach(function (v) {
+    out.push(h('div', { class: 'visit-h' }, [icon(v[1]), h('span', { text: tr(v[0]) })]));
+    v[2].forEach(function (meal) {
+      out.push(editing && editing.meal === meal ? mealEditor(meal) : mealCard(meal, menuRow(day, meal)));
+    });
+  });
+  return out;
+}
+
+function mealCard(meal, r) {
+  var dish = dishText(r), portion = portionText(r);
+  var parts = String(portion || '').split(/\s*,\s*/).filter(Boolean);
+  return h('article', { class: 'meal m-' + meal, id: 'meal-' + meal }, [
+    h('div', { class: 'meal-ico' }, [icon(MEAL_ICON[meal])]),
+    h('div', { class: 'meal-body' }, [
+      h('div', { class: 'meal-label' }, [tr('meals')[meal], MEAL_TAG[meal] ? h('span', { class: 'tag', text: tr(MEAL_TAG[meal]) }) : null]),
+      h('h3', { class: 'meal-dish', text: dish || '—' }),
+      parts.length ? h('ul', { class: 'portion' }, parts.map(function (p) { return h('li', { text: p }); })) : null,
+      OWNER && meal !== 'prep' && parts.length ? nutLine(mealNut(r)) : null
+    ]),
+    OWNER ? h('button', {
+      type: 'button', class: 'icon-btn edit', 'aria-label': tr('edit', tr('meals')[meal]),
+      on: { click: function () { startEdit(day, meal); render(); } }
+    }, [icon('pencil')]) : null
+  ]);
+}
+
+function startEdit(d, meal) {
+  var r = menuRow(d, meal);
+  var was = { hi: r.hi, portion: r.portion, en: r.en, portionEn: r.portionEn };
+  edit = { day: d, meal: meal, hi: was.hi, portion: was.portion, en: was.en, portionEn: was.portionEn, was: was };
+}
+
+function mealEditor(meal) {
+  var save = function () {
+    var e = edit, msg = tr('saved');
+    edit = null;
+    // When only one language was changed, the other still describes the old meal. Clear it, so nobody
+    // reads a dish that is no longer planned; the card then shows the language that was updated.
+    [['hi', 'en'], ['portion', 'portionEn']].forEach(function (pair) {
+      var a = pair[0], b = pair[1], changedA = e[a] !== e.was[a], changedB = e[b] !== e.was[b];
+      if (changedB && !changedA && e.was[a]) { e[a] = ''; msg = tr('savedHiCleared'); }
+      else if (changedA && !changedB && e.was[b]) { e[b] = ''; if (msg === tr('saved')) msg = tr('savedEnCleared'); }
+    });
+    call('saveMeal', [e.day, e.meal, e.hi, e.portion, e.en, e.portionEn], function () { toast(msg); });
+  };
+  // Typing in a portion box updates this meal's numbers and the day's totals at once.
+  var live = function () {
+    var p = $('ed-nut'); if (p) p.replaceChildren(nutLine(mealNut(edit)));
+    var t = $('totals'); if (t) t.replaceChildren.apply(t, totals(dayNut(edit.day, edit)));
+  };
+  var enFirst = L === 'en';
+  var hi = [
+    field(tr('dishHi'), edit, 'hi', { id: 'ed-hi' }),
+    field(tr('portHi'), edit, 'portion', { id: 'ed-portion', help: enFirst ? '' : tr('portHelp'), onInput: live, multiline: true })
+  ];
+  var en = [
+    field(tr('dishEn'), edit, 'en', { id: 'ed-en' }),
+    field(tr('portEn'), edit, 'portionEn', { id: 'ed-portion-en', help: enFirst ? tr('portHelp') : '', onInput: live, multiline: true })
+  ];
+  return h('section', { class: 'card', id: 'meal-editor' }, [h('h2', { class: 'card-title', text: tr('meals')[meal] + ' · ' + tr('daysFull')[edit.day - 1] })]
+    .concat(enFirst ? en.concat(hi) : hi.concat(en), [
+      meal !== 'prep' ? h('div', { id: 'ed-nut', class: 'ed-nut' }, [nutLine(mealNut(edit))]) : null,
+      h('div', { class: 'btn-row' }, [
+        h('button', { type: 'button', class: 'btn btn-outline', text: tr('cancel'), on: { click: function () { edit = null; render(); } } }),
+        h('button', { type: 'button', id: 'ed-save', class: 'btn btn-primary', text: tr('save'), on: { click: save } })
+      ])
+    ]));
+}
+
+// The next seven days, every meal on one screen. Tapping a meal opens that day
+// (for the owner and flatmate, with the meal's editor open).
+function vWeek() {
+  setHead(tr('weekTitle'), OWNER ? tr('weekSubEdit') : tr('weekSub'));
+  return strip().map(function (x) {
+    var n = OWNER ? dayNut(x.wd) : null;
+    return h('section', { class: 'wk-day', 'data-day': String(x.wd) }, [
+      h('div', { class: 'wk-head' }, [
+        h('h2', {}, [tr('daysFull')[x.wd - 1], h('span', { class: 'wk-date', text: ' · ' + fmtDate(x.date) }), x.today ? h('span', { class: 'tag', text: tr('today') }) : null]),
+        n ? h('small', { class: kcalOk(n) && proteinOk(n) ? 'good' : 'warn', text: kc(n.kcal) + ' ' + tr('kcal') + ' · ' + Math.round(n.p) + ' ' + tr('g') }) : null
+      ])
+    ].concat(MEAL_ORDER.map(function (meal) {
+      return h('button', {
+        type: 'button', class: 'wk-row', 'data-meal': meal,
+        on: { click: function () { openMeal(x.wd, meal); } }
+      }, [h('span', { class: 'lbl', text: tr('meals')[meal] }), h('span', { class: 'dish', text: dishText(menuRow(x.wd, meal)) || '—' }), icon(OWNER ? 'pencil' : 'chevR')]);
+    })));
+  });
+}
+
+function openMeal(d, meal) {
+  ui.menuMode = 'day';
+  day = d;
+  if (OWNER) startEdit(d, meal); else edit = null;
+  render();
+  var el = $(OWNER ? 'meal-editor' : 'meal-' + meal);
+  if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' });
+}
+
+// ---------- cook: stock ----------
+
+function vInv() {
+  var n = needs(), bad = n.out.length + n.low.length;
+  setHead(tr('stockTitle'), bad ? tr('stockSub', { low: n.low.length, out: n.out.length }) : tr('allStocked'));
+  var wrap = h('div');
+  var chips = [['all', tr('chipAll'), S.inv.length], ['need', tr('chipNeed'), bad]]
+    .concat(byCategory(S.inv).map(function (g) { return [g[0], cat(g[0]), null]; }));
+  fillInv(wrap);
+  return [
+    h('div', { class: 'sticky' }, [
+      searchBox(tr('searchStock'), ui.invQuery, function (v) { ui.invQuery = v; fillInv(wrap); }),
+      chipRow(chips, ui.invFilter, function (k) { ui.invFilter = k; render(); })
+    ]),
+    h('p', { class: 'hint', text: tr('stockHint') }),
+    wrap
+  ];
+}
+
+function fillInv(wrap) {
+  var q = ui.invQuery.trim().toLowerCase();
+  var items = S.inv.filter(function (i) {
+    if (ui.invFilter === 'need' && i.status === 'ok') return false;
+    if (ui.invFilter !== 'all' && ui.invFilter !== 'need' && i.cat !== ui.invFilter) return false;
+    return !q || (i.hi + ' ' + i.en).toLowerCase().indexOf(q) >= 0;
+  });
+  if (!items.length) {
+    wrap.replaceChildren(q ? emptyState('search', tr('noMatch'), tr('noMatchText', ui.invQuery.trim()))
+                           : emptyState('check', tr('nothingLow'), tr('nothingLowText')));
+    return;
+  }
+  var nodes = [];
+  byCategory(items).forEach(function (g) { nodes.push(groupHead(cat(g[0]), g[1].length), list(g[1].map(stockRow))); });
+  wrap.replaceChildren.apply(wrap, nodes);
+}
+
+function stockRow(it) {
+  return row(nm(it), null, h('div', { class: 'seg', role: 'group', 'aria-label': nm(it) }, ['ok', 'low', 'out'].map(function (s) {
+    return h('button', {
+      type: 'button', class: s, 'aria-pressed': it.status === s ? 'true' : 'false', text: tr('status')[s],
+      on: { click: function () {
+        if (it.status === s) return;
+        var prev = it.status;
+        it.status = s; buzz(); render();      // show the tap at once, then save
+        call('setStock', [it.id, s], null, function () { it.status = prev; });
+      } }
+    });
+  })));
+}
+
+// ---------- cook: what to order ----------
+
+function vReq() {
+  var n = needs(), count = needCount();
+  setHead(tr('needTitle'), count ? tr('needSub', count) : tr('needNone'));
+  var add = function () {
+    if (!draft.item.trim()) { toast(tr('addNeedName'), true); return; }
+    var d = draft; draft = { item: '', qty: '' };
+    buzz();
+    call('addRequest', [d.item, d.qty], function () { toast(tr('added')); });
+  };
+  var out = [];
+  if (count) {
+    out.push(h('section', { class: 'hero' }, [
+      h('div', { class: 'hero-top' }, [
+        h('div', {}, [h('div', { class: 'hero-n', text: String(count) }), h('div', { class: 'hero-l', text: tr('heroLabel') })]),
+        icon('cart', 'hero-ico')
+      ]),
+      h('div', { class: 'hero-btns' }, contactsOrPicker().map(function (c, i) {
+        return h('a', { id: i === 0 ? 'wa' : false, class: 'btn wa-btn', href: waLink(c.phone), target: '_blank', rel: 'noopener' },
+          [icon('chat'), c.group ? tr('sendGroup', S.group.name) : c.name ? tr('sendTo', contactName(c.name)) : tr('sendWa')]);
+      })),
+      S.group ? h('p', { id: 'wa-hint', class: 'hero-hint', text: tr('groupHint', S.group.name) }) : false
+    ]));
+  } else {
+    out.push(h('section', { class: 'card' }, [emptyState('check', tr('emptyNeed'), tr('emptyNeedText'))]));
+  }
+
+  out.push(h('section', { class: 'card' }, [
+    h('h2', { class: 'card-title', text: tr('addTitle') }),
+    field(tr('addItem'), draft, 'item', { id: 'req-item', placeholder: tr('addItemPh'), submit: add }),
+    h('div', { class: 'add-row' }, [
+      field(tr('addQty'), draft, 'qty', { id: 'req-qty', placeholder: tr('addQtyPh'), submit: add }),
+      h('button', { type: 'button', id: 'req-add', class: 'btn btn-primary', on: { click: add } }, [icon('plus'), tr('addBtn')])
+    ])
+  ]));
+
+  var plain = function (i) { return row(nm(i), null, null); };
+  if (n.out.length) out.push(groupHead(tr('grpOut'), n.out.length, 'out'), list(n.out.map(plain)));
+  if (n.low.length) out.push(groupHead(tr('grpLow'), n.low.length, 'low'), list(n.low.map(plain)));
+  if (n.req.length) out.push(groupHead(tr('grpReq'), n.req.length, 'req'), list(n.req.map(function (r) {
+    return row(r.item, r.qty, removeBtn('req' + r.id, r.item, function () { call('cancelRequest', [r.id]); }, 'x'));
+  })));
+  return out;
+}
+
+// ---------- owner: to order ----------
+
+function vOrder() {
+  var n = needs(), count = needCount();
+  setHead(tr('orderTitle'), count ? tr('orderSub', count) : tr('orderNone'));
+  if (!count) return [h('section', { class: 'card' }, [emptyState('check', tr('orderEmpty'), tr('orderEmptyText'))])];
+
+  var line = function (kind, id, title, sub) {
+    return row(title, sub, h('button', {
+      type: 'button', class: 'check-btn done', 'aria-label': tr('markOne', title),
+      on: { click: function () { buzz(); call('markOrdered', [kind, id], function () { toast(tr('marked')); }); } }
+    }, [icon('check')]));
+  };
+  var out = [
+    h('div', { class: 'stats' }, [
+      h('div', { class: 'stat out' }, [h('b', { text: String(n.out.length) }), h('span', { text: tr('statOut') })]),
+      h('div', { class: 'stat low' }, [h('b', { text: String(n.low.length) }), h('span', { text: tr('statLow') })]),
+      h('div', { class: 'stat req' }, [h('b', { text: String(n.req.length) }), h('span', { text: tr('statReq') })])
+    ]),
+    h('div', { class: 'btn-row' }, [
+      h('a', { id: 'share', class: 'btn btn-outline', href: waLink(''), target: '_blank', rel: 'noopener' }, [icon('chat'), tr('share')]),
+      h('button', {
+        type: 'button', id: 'mark-all', class: 'btn ' + (ui.confirmAll ? 'btn-danger' : 'btn-primary'),
+        on: { click: function () {
+          if (!ui.confirmAll) { ui.confirmAll = true; render(); return; }
+          ui.confirmAll = false; buzz();
+          call('markAllOrdered', [], function () { toast(tr('allMarked')); });
+        } }
+      }, [icon('check'), ui.confirmAll ? tr('confirmTap') : tr('allOrdered')])
+    ])
+  ];
+  if (n.out.length) out.push(groupHead(tr('grpOut'), n.out.length, 'out'), list(n.out.map(function (i) { return line('inv', i.id, nm(i), alt(i)); })));
+  if (n.low.length) out.push(groupHead(tr('grpLow'), n.low.length, 'low'), list(n.low.map(function (i) { return line('inv', i.id, nm(i), alt(i)); })));
+  if (n.req.length) out.push(groupHead(tr('grpReqOwner'), n.req.length, 'req'), list(n.req.map(function (r) { return line('req', r.id, r.item, r.qty); })));
+  return out;
+}
+
+// ---------- owner: pantry list ----------
+
+function vItems() {
+  setHead(tr('pantryTitle'), tr('pantrySub', S.inv.length));
+  var wrap = h('div');
+  fillItems(wrap);
+  return [
+    h('div', { class: 'sticky' }, [searchBox(tr('searchPantry'), ui.itemQuery, function (v) { ui.itemQuery = v; fillItems(wrap); })]),
+    ui.addOpen ? addItemCard() : h('button', {
+      type: 'button', id: 'add-open', class: 'btn-dashed',
+      on: { click: function () { ui.addOpen = true; render(); var f = $('it-hi'); if (f) f.focus(); } }
+    }, [icon('plus'), tr('addOpen')]),
+    wrap
+  ];
+}
+
+function fillItems(wrap) {
+  var q = ui.itemQuery.trim().toLowerCase();
+  var items = S.inv.filter(function (i) { return !q || (i.hi + ' ' + i.en).toLowerCase().indexOf(q) >= 0; });
+  if (!items.length) { wrap.replaceChildren(emptyState('search', tr('noMatch'), tr('noMatchPantry', ui.itemQuery.trim()))); return; }
+  var nodes = [];
+  byCategory(items).forEach(function (g) {
+    nodes.push(groupHead(cat(g[0]), g[1].length), list(g[1].map(function (it) {
+      return row(nm(it), alt(it), removeBtn('inv' + it.id, nm(it), function () { call('removeItem', [it.id], function () { toast(tr('removed')); }); }));
+    })));
+  });
+  wrap.replaceChildren.apply(wrap, nodes);
+}
+
+function addItemCard() {
+  var cats = byCategory(S.inv).map(function (g) { return g[0]; });
+  if (!newItem.cat && cats.length) newItem.cat = cats[0];
+  var add = function () {
+    if (!newItem.hi.trim()) { toast(tr('newNeedName'), true); return; }
+    var n = newItem; newItem = { hi: '', en: '', cat: n.cat }; ui.addOpen = false;
+    call('addItem', [n.hi, n.en, n.cat], function () { toast(tr('added')); });
+  };
+  return h('section', { class: 'card' }, [
+    h('h2', { class: 'card-title', text: tr('newTitle') }),
+    field(tr('newHi'), newItem, 'hi', { id: 'it-hi', placeholder: tr('newHiPh') }),
+    field(tr('newEn'), newItem, 'en', { id: 'it-en', placeholder: tr('newEnPh'), submit: add }),
+    h('label', { class: 'field' }, [
+      h('span', { text: tr('newCat') }),
+      h('select', { id: 'it-cat', class: 'input', on: { change: function (e) { newItem.cat = e.target.value; } } }, cats.map(function (c) {
+        return h('option', { value: c, selected: c === newItem.cat ? 'selected' : false, text: cat(c) });
+      }))
+    ]),
+    h('div', { class: 'btn-row' }, [
+      h('button', { type: 'button', class: 'btn btn-outline', text: tr('cancel'), on: { click: function () { ui.addOpen = false; render(); } } }),
+      h('button', { type: 'button', id: 'it-add', class: 'btn btn-primary', text: tr('newAdd'), on: { click: add } })
+    ])
+  ]);
+}
+
+// ---------- start ----------
+
+renderLang();
+setHead(tr('app'), '');
+refresh(true);
+setInterval(function () { if (document.visibilityState === 'visible') refresh(false); }, 45000);
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') refresh(false); });
+</script>
+</body>
+</html>
